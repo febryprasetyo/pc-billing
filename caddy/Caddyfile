@@ -1,0 +1,12 @@
+{
+	http_port 8880
+	auto_https disable_redirects
+}
+
+{$PC_DOMAIN} {
+	header Strict-Transport-Security "max-age=31536000"
+	tls {
+		dns cloudflare {$CF_API_TOKEN}
+	}
+	reverse_proxy 127.0.0.1:8765
+}

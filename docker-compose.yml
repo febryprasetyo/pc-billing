@@ -1,0 +1,17 @@
+services:
+  gateway:
+    build: .
+    image: pc-billing-gateway:local
+    container_name: pc-billing-gateway
+    restart: unless-stopped
+    # network_mode: host dipakai agar paket Wake-on-LAN (UDP broadcast) dan
+    # akses ke PC Windows di jaringan lokal berjalan tanpa konfigurasi tambahan.
+    network_mode: host
+    volumes:
+      # Menyimpan ~/.config/pc-billing/gateway.json agar persist antar restart.
+      - gateway_config:/data/.config/pc-billing
+      # Folder dist berisi pc-billing.exe (untuk tombol unduh dari halaman gateway).
+      - ./dist:/data/dist:ro
+
+volumes:
+  gateway_config:
